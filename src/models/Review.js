@@ -13,7 +13,7 @@ const reviewSchema = new mongoose.Schema({
     },
     clientImage: {
         type: String,
-        required: true
+        default: ''
     },
     clientName: {
         type: String,
@@ -21,7 +21,7 @@ const reviewSchema = new mongoose.Schema({
     },
     clientRole: {
         type: String, // e.g., "Product Manager, Nexus Dubai"
-        required: true
+        default: 'Client'
     }
 }, { timestamps: true });
 

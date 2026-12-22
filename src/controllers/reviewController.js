@@ -29,7 +29,23 @@ const getReviewById = async (req, res) => {
 // @route   POST /api/reviews
 const createReview = async (req, res) => {
     try {
-        const review = new Review(req.body);
+        const clientName = (req.body.clientName || req.body.name || '').trim();
+        const reviewText = (req.body.reviewText || req.body.description || req.body.text || '').trim();
+        const clientRole = (req.body.clientRole || req.body.role || 'Client').trim() || 'Client';
+        const clientImage = (req.body.clientImage || req.body.image || '').trim();
+        const rating = Number(req.body.rating) || 5;
+
+        if (!clientName || !reviewText) {
+            return res.status(400).json({ message: 'Name and review description are required' });
+        }
+
+        const review = new Review({
+            rating: Math.min(5, Math.max(1, rating)),
+            reviewText,
+            clientName,
+            clientRole,
+            clientImage,
+        });
         const createdReview = await review.save();
         res.status(201).json(createdReview);
     } catch (error) {
